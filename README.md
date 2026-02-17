@@ -1,147 +1,75 @@
-# NovelGameDiscordRichPresence
+# 🎮 NovelGameDiscordRichPresence ユーザーガイド
 
-ゲームやアプリの起動を自動検出してDiscord Rich Presenceに表示する常駐型アプリケーションです。
+このアプリは、特定のゲームやアプリを起動した際に、あなたの **Discord プロフィールにプレイ中のステータス（リッチプレゼンス）を自動表示する** ためのツールです。
 
-## 機能
+「今、サノバウィッチをプレイ中！」といった情報を、画像付きでカッコよく表示できます。
 
-- 複数プロセスの起動・終了を自動監視
-- ゲーム実行中にDiscordプロフィールにステータス表示
-- プロセスごとに表示名・画像キー・ボタン（最大2件）を設定可能
-- タスクトレイに常駐
-- 実行中プロセスまたはファイル選択でプロセスを簡単設定
-- 設定の自動保存
+---
 
-## 必要な環境
+## 🚀 クイックスタート
 
-### 1. .NET 10 SDK
+初めて使用する方は、以下の3ステップで設定が完了します。
 
-.NET 10 SDKが必要です（.NET 6はサポート終了のため非推奨）
+### 1. 準備：.NET 10 のインストール
 
-**インストール手順:**
+このアプリを動かすには **.NET 10** というプログラムが必要です。
 
-1. [.NET 10 ダウンロードページ](https://dotnet.microsoft.com/ja-jp/download/dotnet/10.0)にアクセス
-2. 「.NET 10.0 SDK」の最新版をダウンロード
-3. インストーラーを実行
-4. PowerShellで確認:
+1. [.NET 10 ダウンロードページ]() から **「.NET 10.0 SDK」** をダウンロードしてインストールしてください。
 
-   ```powershell
-   dotnet --version
-   ```
+### 2. Discordでのアプリ登録（Application IDの取得）
 
-   `10.0.x` のようなバージョン番号が表示されればOK
+Discordに表示するための「器」を作成します。
 
-### 2. Discord Application ID
+1. [Discord Developer Portal]() にアクセスし、**「New Application」** をクリック。
+2. 名前を入力（例：`サノバウィッチ`）して作成。
+3. **「General Information」** タブにある **「Application ID」**（18桁の数字）をコピーしておきます。
+4. (任意) **「Rich Presence」→「Art Assets」** から画像をアップロードしておくと、Discord上で画像が表示できるようになります。
 
-Discord Developer Portalでアプリケーションを作成し、Application IDを取得します。
+### 3. アプリの設定
 
-**取得手順:**
+1. `NovelGameDiscordRichPresence.exe` を起動します。
+2. 設定画面が開くので、以下を入力して「保存」を押してください。
 
-1. [Discord Developer Portal](https://discord.com/developers/applications)にアクセス
-2. 「New Application」ボタンをクリック
-3. アプリケーション名を入力（例: "Sabbat of the Witch"）
-4. 作成後、「General Information」タブの「Application ID」をコピー（18桁程度の数字）
-5. （オプション）「Rich Presence」→「Art Assets」から画像をアップロード
-   - 設定画面では、ここで登録した「画像キー（Key）」を指定します
+| 項目名             | 内容                                                         |
+| ------------------ | ------------------------------------------------------------ |
+| **Application ID** | 先ほどコピーした18桁の数字                                   |
+| **プロセス名**     | ゲームの実行ファイル名（例：`SabbatOfTheWitch` ※.exeは不要） |
+| **表示名**         | Discord上に表示したいゲーム名                                |
+| **画像キー**       | Developer Portalで設定した画像の名前                         |
+| **ボタン**         | 公式サイトのURLなどを最大2つまで設定可能                     |
 
-## ビルドと実行
+---
 
-### コマンドラインでビルド
+## 🛠️ 使いかた
 
-```powershell
-# プロジェクトディレクトリに移動
-cd "d:\H\サノバウィッチ\NovelGameDiscordRichPresence"
+### 普段の使用方法
 
-# NuGetパッケージを復元
-dotnet restore
+- アプリを起動すると、パソコン右下の **「タスクトレイ（▲マークの中）」** に常駐します。
+- 設定したゲームを起動すると、自動的にDiscordのステータスが更新されます。
+- ゲームを終了すれば、ステータスも自動で消えます。
 
-# ビルド
-dotnet build
+### 設定の変更・追加
 
-# 実行
-dotnet run
-```
+- タスクトレイのアイコンを **右クリック** して **「設定」** を選ぶと、いつでも監視するゲームを追加・編集できます。
+- 複数のゲームを登録しておけば、それぞれの起動に合わせて自動で切り替わります。
 
-### リリースビルド（最適化版）
+---
 
-```powershell
-# リリースビルド
-dotnet publish -c Release -r win-x64 --self-contained false
+## ❓ 困ったときは（トラブルシューティング）
 
-# 実行ファイルの場所
-# bin\Release\net10.0-windows\win-x64\publish\NovelGameDiscordRichPresence.exe
-```
+| 症状                    | 確認すること                                |
+| ----------------------- | ------------------------------------------- |
+| **Discordに何も出ない** | ・Discordアプリ自体が起動していますか？<br> |
 
-### Visual Studioでビルド
+<br>・Application IDは正しいですか？ |
+| **ゲームを検知しない** | ・プロセス名が合っていますか？（タスクマネージャーで確認してください）<br>
 
-1. `DiscordRichPresenceMonitor.csproj` をVisual Studio 2022で開く
-2. F5キーでデバッグ実行、またはCtrl+Shift+Bでビルド
+<br>・ゲームが管理者権限で動いている場合、このアプリも「右クリック ＞ 管理者として実行」してください。 |
+| **画像が表示されない** | ・Discord Developer Portalで設定した「Key（名前）」と、アプリに入力した「画像キー」が完全に一致しているか確認してください。 |
+| **ボタンが反応しない** | ・URLが `https://` から始まっているか確認してください。 |
 
-## 使い方
+---
 
-### 初回起動
+## 📄 ライセンス
 
-1. アプリケーションを起動すると設定ダイアログが表示されます
-2. 以下の情報を入力:
-   - **Discord Application ID**: 先ほど取得した18桁の数字
-   - **監視ルール（複数追加可能）**
-     - **プロセス名**: 例 `SabbatOfTheWitch`
-     - **表示名**: Discord に表示する名前（例: `サノバウィッチ`）
-     - **Large Image Key / Small Image Key**: Discord Art Assets のキー
-     - **ボタン1 / ボタン2**: ラベルとURL（`http` / `https`、最大2件）
-3. 「保存」ボタンをクリック
-
-### 通常使用
-
-- アプリケーションはタスクトレイに常駐します
-- 監視対象のゲーム/アプリを起動すると、自動的にDiscordステータスが更新されます
-- タスクトレイアイコンを右クリックして **設定** から監視ルールを追加・編集・削除できます
-- タスクトレイアイコンの **終了** でアプリケーションを終了できます
-
-### 設定ファイルの場所
-
-設定は自動保存されます:
-
-```
-%AppData%\NovelGameDiscordRichPresence\settings.json
-```
-
-## トラブルシューティング
-
-### Discord RPCが動作しない
-
-- Discordクライアントが起動していることを確認
-- Discord Application IDが正しいか確認
-- Discordを再起動してみる
-
-### プロセスが検出されない
-
-- プロセス名が正確か確認（拡張子.exeは不要）
-- ゲームを管理者権限で実行している場合、このアプリも管理者権限で実行してみる
-- タスクマネージャーで実際のプロセス名を確認
-
-### 画像が表示されない
-
-- 指定した `Large Image Key` / `Small Image Key` がDiscord Developer PortalのArt Assetsに存在するか確認
-- 画像キーはURLではなく、Art Assetsのキー名を指定してください
-
-### ボタンが表示されない
-
-- ボタンURLが `http://` または `https://` で始まっているか確認
-- Discord Rich Presenceの仕様上、ボタンは最大2件です
-
-### ビルドエラー
-
-- .NET 10 SDKがインストールされているか確認: `dotnet --version`
-- NuGetパッケージを復元: `dotnet restore`
-
-## サポートされているゲーム
-
-任意のWindowsプロセスを監視できます。デフォルトでは「サノバウィッチ」（SabbatOfTheWitch.exe）向けに作成されていますが、設定で他のゲームにも対応できます。
-
-## ライセンス
-
-このプロジェクトはMITライセンスの下で公開されています。
-
-## 使用ライブラリ
-
-- [DiscordRichPresence](https://github.com/Lachee/discord-rpc-csharp) - Discord RPC C#実装
+このアプリは **MITライセンス** で公開されています。自由にご利用・再配布いただけます。

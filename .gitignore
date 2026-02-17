@@ -79,3 +79,6 @@ artifacts/
 *.aps
 
 .vscode/
+*.sha256
+*.zip
+.github/
